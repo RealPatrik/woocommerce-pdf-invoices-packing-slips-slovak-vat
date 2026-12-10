@@ -1,5 +1,6 @@
 <?php
 // Adapted from WP Overnight's Simple invoice template, version 4.9.1 (GPL-3.0-or-later).
+// Last modified 2026-12-10 to display the stored VAT total for incomplete breakdowns.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -239,7 +240,7 @@ foreach ( $this->get_order_fees( 'incl' ) as $fee_id => $fee ) {
 								</tr>
 							<?php endforeach; ?>
 						<?php endif; ?>
-						<?php if ( count( $vat['rows'] ) > 1 || ( ! $vat['rows'] && 0.0 !== $total_vat ) ) : ?>
+						<?php if ( count( $vat['rows'] ) > 1 || ( $vat['has_missing_tax'] && 0.0 !== $total_vat ) ) : ?>
 							<tr class="sk-total-vat">
 								<th scope="row" colspan="2">DPH spolu</th>
 								<td class="sk-summary-amount"><?php echo wp_kses_post( $this->format_price( $total_vat ) ); ?></td>

@@ -93,6 +93,13 @@ function get_vat_summary( \WC_Order $order ): array {
 	}
 	unset( $row );
 
+	// Imported orders may retain a tax total without a complete breakdown.
+	$decimals     = wc_get_price_decimals();
+	$recorded_tax = array_sum( array_column( $rows, 'tax' ) );
+	if ( wc_format_decimal( $recorded_tax, $decimals ) !== wc_format_decimal( $order->get_total_tax( 'edit' ), $decimals ) ) {
+		$has_missing_tax = true;
+	}
+
 	return array(
 		'rows'            => $rows,
 		'item_rates'      => $item_rates,
